@@ -52,6 +52,7 @@
 		showSpinner$,
 		theme$,
 		websocketUrl$,
+		windowTitle$,
 	} from '../stores/stores';
 	import { LineType, OnlineFont, Theme, type LineItem, type LineItemEditEvent } from '../types';
 	import {
@@ -194,6 +195,12 @@
 	$: pipAvailable = 'documentPictureInPicture' in window && !!pipContainer;
 
 	$: pipLines = pipAvailable && $lineData$ ? $lineData$.slice(-$maxPipLines$) : [];
+
+	$: pageTitle = $windowTitle$ || 'Texthooker UI';
+	$: document.title = pageTitle;
+	$: if (pipWindow) {
+		pipWindow.document.title = pageTitle;
+	}
 
 	$: if (pipWindow) {
 		pipWindow.document.body.dataset.theme = $theme$;
