@@ -656,10 +656,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{$windowTitle$ || 'Texthooker UI'}</title>
-</svelte:head>
-
 {#if settingsOpen}
 	<input class="hidden" type="file" bind:this={dataFileInput} on:change={handleDataFileChange} />
 	<input class="hidden" type="file" bind:this={settingsFileInput} on:change={handleSettingsFileChange} />
